@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#142238" />
+  <title>PhishGuard AI · Email Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="backend-ui.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="PhishGuard AI overview"><span class="brand-mark">P</span><span><strong>PhishGuard</strong><small>SECURITY CONSOLE</small></span></a>
+      <div class="workspace-label">WORKSPACE <div class="workspace-switch" aria-label="Current workspace">Enterprise <span>⌄</span></div></div>
+      <nav id="navigation" aria-label="Primary navigation">
+        <div class="nav-group"><div class="nav-caption">MONITOR</div>
+          <a class="nav-item active" href="#overview" data-page="overview"><span class="nav-icon">◫</span>Overview</a>
+          <a class="nav-item" href="#analyzer" data-page="analyzer"><span class="nav-icon">✉</span>Email Threat Analyzer</a>
+          <a class="nav-item" href="#explorer" data-page="explorer"><span class="nav-icon">⌕</span>Threat Explorer</a>
+          <a class="nav-item" href="#investigations" data-page="investigations"><span class="nav-icon">▤</span>Investigations</a>
+          <a class="nav-item" href="#url-intelligence" data-page="url-intelligence"><span class="nav-icon">↗</span>URL Intelligence</a>
+          <a class="nav-item" href="#indicators" data-page="indicators"><span class="nav-icon">◈</span>Threat Indicators</a>
+        </div>
+        <div class="nav-group"><div class="nav-caption">INTELLIGENCE</div>
+          <a class="nav-item" href="#assistant" data-page="assistant"><span class="nav-icon">✳</span>AI Security Assistant</a>
+          <a class="nav-item" href="#performance" data-page="performance"><span class="nav-icon">▥</span>Detection Performance</a>
+          <a class="nav-item" href="#explainability" data-page="explainability"><span class="nav-icon">⌗</span>Model Explainability</a>
+        </div>
+        <div class="nav-group"><div class="nav-caption">MANAGE</div>
+          <a class="nav-item" href="#history" data-page="history"><span class="nav-icon">◷</span>Analysis History</a>
+          <a class="nav-item" href="#reports" data-page="reports"><span class="nav-icon">▧</span>Reports</a>
+          <a class="nav-item" href="#settings" data-page="settings"><span class="nav-icon">⚙</span>Settings</a>
+        </div>
+      </nav>
+      <div class="sidebar-bottom"><div class="engine-card"><span class="status-dot"></span><span><b>Detection engine</b><small id="engine-status">Checking connection…</small></span><span class="engine-chevron">›</span></div><div class="profile"><span class="avatar">SA</span><span><b>Security analyst</b><small>Enterprise workspace</small></span></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button id="mobile-menu" class="mobile-menu" aria-label="Open navigation">☰</button><div class="breadcrumb"><span>Security</span><span class="crumb-sep">/</span><b id="crumb-current">Overview</b></div><div class="top-actions"><span class="tenant-badge"><i></i> Enterprise</span><span class="muted" title="Notifications are not connected">♧</span><span class="help-button">Help center</span></div></header>
+      <div class="content" id="content" tabindex="-1"></div>
+      <footer>PhishGuard AI <span>·</span> Security operations workspace <span class="footer-right">Automated findings require analyst review</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="investigation-dialog" class="review-dialog">
+    <form id="investigation-form">
+      <div class="panel-header"><div><div class="panel-title">Update investigation</div><div class="panel-subtitle" id="review-id-label"></div></div><button type="button" class="icon-button" id="review-close" aria-label="Close">×</button></div>
+      <input type="hidden" id="review-id" />
+      <div class="field"><label for="review-status">Status</label><select id="review-status"><option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select></div>
+      <div class="field"><label for="review-analyst">Analyst</label><input id="review-analyst" maxlength="200" /></div>
+      <div class="field"><label for="review-notes">Analyst notes</label><textarea id="review-notes" maxlength="20000"></textarea></div>
+      <label class="review-confirm"><input id="review-confirmed" type="checkbox" /> Analyst confirmed this finding</label>
+      <div class="heading-actions"><button class="btn" type="button" id="review-cancel">Cancel</button><button class="btn btn-primary" type="submit">Save investigation</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
