@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index.py" }
+  ],
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{index.html,app.js,styles.css,backend-ui.css,data/phishguard_models.joblib}",
+      "maxDuration": 60
+    }
+  }
+}

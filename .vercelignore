@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+.pytest_cache
+.git
+data/Phishing_Email.csv
+data/phishguard.sqlite3
+data/*.sqlite3

@@ -269,8 +269,8 @@ def metrics(range: str = "7d") -> dict[str, Any]:
     cutoff = dt_cutoff(range)
     with db.connection() as conn:
         totals = conn.execute("SELECT COUNT(*) total, SUM(CASE WHEN verdict='Phishing Email' THEN 1 ELSE 0 END) phishing, SUM(CASE WHEN verdict='Safe Email' THEN 1 ELSE 0 END) safe, SUM(CASE WHEN severity IN ('High','Critical') THEN 1 ELSE 0 END) high_critical FROM analyses WHERE created_at >= ?", (cutoff,)).fetchone()
-        dist = conn.execute("SELECT severity,COUNT(*) count FROM analyses WHERE created_at>=? GROUP BY severity", (cutoff,)).fetchall()
-        activity = conn.execute("SELECT substr(created_at,1,10) day,COUNT(*) count FROM analyses WHERE created_at>=? GROUP BY day ORDER BY day", (cutoff,)).fetchall()
+        dist = conn.execute("SELECT severity,COUNT(*) AS count FROM analyses WHERE created_at>=? GROUP BY severity", (cutoff,)).fetchall()
+        activity = conn.execute("SELECT substr(created_at,1,10) AS day,COUNT(*) AS count FROM analyses WHERE created_at>=? GROUP BY day ORDER BY day", (cutoff,)).fetchall()
         recent = conn.execute("SELECT id,created_at,sender,subject,verdict,severity FROM analyses WHERE created_at>=? ORDER BY id DESC LIMIT 8", (cutoff,)).fetchall()
     return {"total_emails_analyzed": int(totals["total"] or 0), "phishing_detected": int(totals["phishing"] or 0),
             "safe_emails": int(totals["safe"] or 0), "high_critical": int(totals["high_critical"] or 0),

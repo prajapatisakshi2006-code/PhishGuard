@@ -9,3 +9,4 @@ __pycache__/
 *.db
 data/Phishing_Email.csv
 data/phishguard_models.joblib
+.vercel
